@@ -50,11 +50,15 @@ const lead =
           </a>
         </div>
       </header>
-      <SiteMap markers={markers} locale={locale} height="min(62vh, 36rem)" showZone />
+      <SiteMap markers={markers} locale={locale} height="min(62vh, 36rem)" showZone comparePark />
     </div>
   </section>
 
 <style>
+  .terra__title, .section-mark {
+    text-transform: none;
+  }
+
   .terra {
     padding-block: clamp(4rem, 10vw, 7rem);
     background: transparent;

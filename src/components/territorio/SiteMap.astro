@@ -22,12 +22,14 @@ interface Props {
   zoom?: number;
   /** Dibuja el polígono de la zona de trabajo (WORK_ZONE en lib/geo). */
   showZone?: boolean;
+  comparePark?: boolean;
 }
 
-const { markers, locale = 'es', height = 'min(52vh, 28rem)', zoom, showZone = false } = Astro.props;
+const { markers, locale = 'es', height = 'min(52vh, 28rem)', zoom, showZone = false, comparePark = false } = Astro.props;
 const mapId = `osm-${markers.map((m) => m.id).join('-') || 'zona'}`;
 const zoneUrl = showZone ? WORK_ZONE.url : null;
-const payload = JSON.stringify({ markers, zoom: zoom ?? null, locale, mapId, zoneUrl });
+const parkUrl = zoneUrl && comparePark ? "/geo/pn-villarrica.geojson" : null;
+const payload = JSON.stringify({ markers, zoom: zoom ?? null, locale, mapId, zoneUrl, parkUrl });
 const zoneLabel =
   (locale === 'es' ? 'Zona de trabajo' : 'Work zone') +
   (WORK_ZONE.approximate ? (locale === 'es' ? ' (aprox.)' : ' (approx.)') : '');
@@ -54,8 +56,12 @@ const hint =
       )}
       {zoneUrl && (
         <>
-          <span class="site-map__swatch"></span>
-          {zoneLabel}
+          <span><span class:list={['site-map__swatch', { 'site-map__swatch--work': parkUrl }]}></span>{zoneLabel}</span>
+          {parkUrl && (
+            <span><span class="site-map__swatch site-map__swatch--park"></span>
+              {locale === 'es' ? 'Parque Nacional Villarrica' : 'Villarrica National Park'}
+            </span>
+          )}
         </>
       )}
     </span>
@@ -155,26 +161,31 @@ const hint =
         }
 
         if (data.zoneUrl) {
-          fetch(data.zoneUrl)
-            .then(function (res) {
-              return res.ok ? res.json() : null;
-            })
-            .then(function (geo) {
-              if (!geo) return;
-              var zone = L.geoJSON(geo, {
-                interactive: false,
-                style: {
-                  color: '#b6573e',
-                  weight: 2,
-                  dashArray: '6 5',
-                  fillColor: '#b6573e',
-                  fillOpacity: 0.16,
-                },
-              }).addTo(map);
-              zone.bringToBack();
-              // Encuadre centrado en el polígono del KMZ; se recalcula si el
-              // marco cambia de tamaño (entrada al scroll, resize, rotación).
-              var zoneBounds = zone.getBounds();
+          var loadShape = function (url) {
+            return fetch(url)
+              .then(function (res) { return res.ok ? res.json() : null; })
+              .catch(function () { return null; });
+          };
+          Promise.all([loadShape(data.zoneUrl), data.parkUrl && loadShape(data.parkUrl)])
+            .then(function (shapes) {
+              var zoneBounds = L.latLngBounds([]);
+              shapes.forEach(function (geo, index) {
+                if (!geo) return;
+                var park = index === 1;
+                var layer = L.geoJSON(geo, {
+                  interactive: false,
+                  style: {
+                    color: park ? '#125d82' : '#b6573e',
+                    weight: data.parkUrl ? 3 : 2,
+                    dashArray: park ? null : '6 5',
+                    fillOpacity: park ? 0.06 : 0.16,
+                  },
+                }).addTo(map);
+                // El borde continuo queda debajo del discontinuo donde coinciden.
+                layer.bringToBack();
+                zoneBounds.extend(layer.getBounds());
+              });
+              if (!zoneBounds.isValid()) return;
               var fitZone = function () {
                 map.invalidateSize(false);
                 map.fitBounds(zoneBounds, { padding: [24, 24], maxZoom: 12, animate: false });
@@ -316,6 +327,18 @@ const hint =
 
   .site-map__hint[hidden] {
     display: none;
+  }
+
+  .site-map__swatch--work,
+  .site-map__swatch--park {
+    width: 1.6rem;
+    height: 0;
+    border: none;
+    border-top: 3px dashed var(--color-accent);
+  }
+
+  .site-map__swatch--park {
+    border-top: 3px solid #125d82;
   }
 
   .site-map__credit {
