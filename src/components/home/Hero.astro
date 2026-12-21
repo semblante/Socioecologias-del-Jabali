@@ -17,7 +17,8 @@ interface Props {
 const { locale, tagline, intro, heroMedia = '' } = Astro.props;
 const ui = getUi(locale);
 const brand = siteConfig.nameShort[locale];
-const title = Astro.props.title?.trim() || brand;
+const rawTitle = Astro.props.title?.trim() || brand;
+const title = rawTitle.charAt(0).toLocaleUpperCase(locale) + rawTitle.slice(1).toLocaleLowerCase(locale);
 
 function parseHeroSources(raw: string): string[] {
   return raw
