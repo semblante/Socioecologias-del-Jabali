@@ -20,7 +20,7 @@
 - Tipografías: Newsreader, Instrument Sans, Geist Mono.
 - Marca: sello vectorial en `public/brand/`.
 - Deploy en Railway con servicios `web` y `pocketbase` y volumen en `/pb_data`.
-- PocketBase prod con schema, seed y admin editor (`editor@ecologiasdeljabali.cl`); entrypoint sincroniza credenciales al boot.
+- PocketBase prod con schema, seed y admin editor (`editor@ecologiasdeljabali.cl`). La clave la fija el cliente en el panel: el arranque solo crea la cuenta si no existe (`POCKETBASE_ADMIN_RESET=1` la repone). Cambios de esquema: migración en `pocketbase/pb_migrations`, publicada con `railway up` al servicio `pocketbase`.
 - Validación automatizada: `pnpm validate:prod`.
 - Assets OG: `/brand/icon-512.png` y `/brand/icon-180.png`.
 - Dominio `ecologiasdeljabali.cl` operativo en producción; HTTPS verificado con HTTP 200 el 2026-09-17. Railway queda como origen de despliegue.
