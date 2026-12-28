@@ -11,8 +11,8 @@ guardas: no hay que publicar ni esperar nada.
 3. A la izquierda está la lista de **colecciones** (`paginas`, `cuaderno`, `equipo`…). Cada
    colección es una tabla de registros.
 
-> **No cambies la contraseña desde el panel.** El servidor la restablece en cada reinicio. Si hay
-> que cambiarla, pídeselo a Pablo.
+> **Si olvidas la contraseña,** pídele a Pablo una nueva. El botón de recuperar contraseña no
+> funciona: el correo de acceso no recibe mensajes.
 
 ¿Prefieres una versión con un botón «Editar» junto a cada texto?
 [Ábrela aquí](https://claude.ai/artifact/3TuUyRiJMzRKVjACGg3zgo).

@@ -6,6 +6,7 @@ RUN apk add --no-cache ca-certificates unzip wget \
   && chmod +x /app/pocketbase \
   && rm /tmp/pb.zip
 COPY entrypoint.sh /app/entrypoint.sh
+COPY pb_migrations /app/pb_migrations
 RUN chmod +x /app/entrypoint.sh
 WORKDIR /app
 EXPOSE 8080
