@@ -40,6 +40,8 @@ El sitio Astro lee la API en **SSR** vía `src/lib/content.ts`.
 
 `cuaderno`, `equipo`, `publicaciones`, `objetivos`, `metodos`, `sitios`, `productos`, `galeria`, `paginas` — cada una con `locale`, `translationKey`, `status`.
 
+Aparte, `fotos`: subida directa del cliente (campo de archivo, un registro para los dos idiomas, `oculta` en vez de `status`). Se muestra junto a `galeria`.
+
 Scripts: `pnpm pb:schema`, `pnpm pb:seed`.
 
 ## Identidad

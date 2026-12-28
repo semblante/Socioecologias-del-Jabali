@@ -41,7 +41,7 @@
 - **Media de portada:** Tironi debe entregar video o imagen de terreno; pegar URL/ruta en `paginas` → home → `heroMedia`.
 - Validación de contenido por el cliente: pasar registros de `reviewed` a `published`.
 - Reemplazar las fotos de relleno de `galeria` por imágenes de terreno del equipo.
-- Flujo de imágenes para el cliente (hoy `imagen`/`cover`/`heroMedia` son texto URL/ruta).
+- Fotos: el cliente las sube en la colección `fotos` (archivo real, un registro para ambos idiomas, miniatura de 1600 px); se suman a `galeria`. `cover`, `sitios.imagen` y `heroMedia` siguen siendo texto URL/ruta.
 - Partir `src/styles/components.css` si molesta el monolito.
 - Decidir si se quitan `@astrojs/react`, `react` y `react-dom`.
 

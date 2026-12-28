@@ -59,7 +59,35 @@ const shared = [
   select('status', ['draft', 'reviewed', 'published', 'placeholder'], true),
 ];
 
+// Subida directa de fotos por el cliente: un registro por foto, los dos idiomas juntos.
+const fotos = {
+  name: 'fotos',
+  publicRule: '@request.auth.id != "" || oculta = false',
+  schema: [
+    {
+      name: 'foto',
+      type: 'file',
+      required: true,
+      options: {
+        maxSelect: 1,
+        maxSize: 15 * 1024 * 1024,
+        mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+        thumbs: ['1600x0'],
+        protected: false,
+      },
+    },
+    text('titulo', true),
+    text('pie', false),
+    text('autoria', false),
+    date('fecha', false),
+    text('titulo_en', false),
+    text('pie_en', false),
+    { name: 'oculta', type: 'bool', required: false, options: {} },
+  ],
+};
+
 const collections = [
+  fotos,
   {
     name: 'cuaderno',
     schema: [
@@ -198,14 +226,16 @@ async function main() {
   const existing = (await listRes.json()).items || [];
   const byName = Object.fromEntries(existing.map((c) => [c.name, c]));
 
-  for (const def of collections) {
+  // PB_ONLY=fotos aplica solo esas colecciones y no toca las demás.
+  const only = process.env.PB_ONLY?.split(',');
+  for (const def of collections.filter((c) => !only || only.includes(c.name))) {
     const body = {
       name: def.name,
       type: 'base',
       system: false,
       schema: def.schema.map((f, i) => ({ ...f, id: f.name.slice(0, 8) + String(i).padStart(2, '0') })),
-      listRule: PUBLIC_RULE,
-      viewRule: PUBLIC_RULE,
+      listRule: def.publicRule ?? PUBLIC_RULE,
+      viewRule: def.publicRule ?? PUBLIC_RULE,
       createRule: AUTH_RULE,
       updateRule: AUTH_RULE,
       deleteRule: AUTH_RULE,

@@ -1,4 +1,5 @@
 import type { Locale } from '../config/site';
+import { mapFoto } from './fotos';
 import { fileUrl, getPb } from './pb';
 import { langPaths, resolveCuaderno, seoPaths, type CuadernoRef } from './cuaderno-locale';
 
@@ -289,7 +290,17 @@ export async function getProductos(locale: Locale) {
     .filter((e) => isVisible(e.data.status));
 }
 
+async function getFotos(locale: Locale) {
+  try {
+    const rows = await listAll('fotos', 'oculta = false');
+    return rows.map((row) => mapFoto(row, locale, getPb().baseUrl));
+  } catch {
+    return [];
+  }
+}
+
 export async function getGaleria(locale: Locale) {
+  const fotos = await getFotos(locale);
   try {
     const pb = getPb();
     const rows = await listAll('galeria', `locale = "${locale}"`);
@@ -315,6 +326,7 @@ export async function getGaleria(locale: Locale) {
         };
       })
       .filter((e) => isVisible(e.data.status))
+      .concat(fotos)
       .sort((a, b) => (b.data.fecha?.valueOf() ?? 0) - (a.data.fecha?.valueOf() ?? 0));
   } catch {
     return [];
