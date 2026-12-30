@@ -2,7 +2,7 @@
 
 **Qué es:** Sitio bilingüe del proyecto Fondecyt Regular 1260739 «Socioecologías del jabalí», liderado por Manuel Tironi (PUC), sobre el jabalí como zona de contacto socioecológica en el peweñantu de la Araucanía andina, en colaboración con la Asociación Indígena Winkulmapu. Astro 5 con SSR y PocketBase como CMS.
 **Etapa:** producción (sitio live en `https://ecologiasdeljabali.cl`; cliente aún no valida contenido y `heroMedia`).
-**Actualizado:** 2026-10-27
+**Actualizado:** 2026-12-30
 
 > Este repo **ya no usa Keystatic ni Cloudflare**. Migró a PocketBase en julio de 2026 y el
 > deploy es Railway. El legacy se borró el 2026-08-03.
@@ -36,12 +36,10 @@
 
 ## Por hacer (en orden)
 
-- **Contenido en el panel tras el deploy:** `home` → `content` («Sobre el proyecto») está vacío en prod y usa el texto de respaldo del código; pegarlo si se quiere editable.
 - **Coordenadas de sitios:** desde el 2026-11-18 los mapas no muestran puntos (`SITE_MARKERS_VERIFIED = false` en `src/lib/geo.ts`). Las coordenadas del panel eran estimaciones, no dato de Manuel, y el KMZ solo trae el polígono de gobernanza. Los mapas de Territorio, portada, Acuerdo Winkulmapu y Puesco-Lanín se centran en ese polígono; los casos secundarios quedan sin mapa. Cuando Manuel entregue coordenadas, cargarlas en `sitios` (ES y EN) y pasar el interruptor a `true`.
 - **Media de portada:** Tironi debe entregar video o imagen de terreno; pegar URL/ruta en `paginas` → home → `heroMedia`.
 - Validación de contenido por el cliente: pasar registros de `reviewed` a `published`.
-- Reemplazar las fotos de relleno de `galeria` por imágenes de terreno del equipo.
-- Fotos: el cliente las sube en la colección `fotos` (archivo real, un registro para ambos idiomas, miniatura de 1600 px); se suman a `galeria`. `cover`, `sitios.imagen` y `heroMedia` siguen siendo texto URL/ruta.
+- Fotos: el cliente las sube en la colección `fotos` (archivo real, un registro para ambos idiomas, miniatura de 1600 px); se suman a `galeria`. `orden` (1, 2, 3…) manda sobre la fecha. `cuaderno.imagenes` y `equipo.foto` también son archivos reales y se comparten entre idiomas por `translationKey`. `sitios.imagen` y `heroMedia` siguen siendo texto URL/ruta.
 - Partir `src/styles/components.css` si molesta el monolito.
 - Decidir si se quitan `@astrojs/react`, `react` y `react-dom`.
 

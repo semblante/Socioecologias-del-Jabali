@@ -12,6 +12,8 @@ const resolved = await getBitacoraBySlug(slug, locale);
 if (resolved.redirectTo) return Astro.redirect(resolved.redirectTo);
 if (!resolved.entry) return Astro.redirect(localizedPath('/cuaderno', locale));
 const { entry, isFallback, langPaths: paths, seo } = resolved;
+const [portada, ...resto] = entry.data.imagenes;
+const alt = (n: number) => `${entry.data.title} (${locale === 'es' ? 'imagen' : 'image'} ${n})`;
 const abs = (path: string | null) => (path ? new URL(path, siteConfig.url).href : null);
 ---
 
@@ -30,5 +32,49 @@ const abs = (path: string | null) => (path ? new URL(path, siteConfig.url).href 
     en: abs(seo.en),
   }}
 >
+  {/* La primera imagen abre la entrada; las demás van después del texto. */}
+  {portada && <img class="entry-lead" src={portada} alt={alt(1)} decoding="async" />}
   <MarkdownBody content={entry.content} />
+  {resto.length > 0 && (
+    <div class="entry-images" data-single={resto.length === 1 ? '' : undefined}>
+      {resto.map((src, i) => (
+        <img src={src} alt={alt(i + 2)} loading="lazy" decoding="async" />
+      ))}
+    </div>
+  )}
 </Article>
+
+<style>
+  .entry-lead,
+  .entry-images img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--color-bg-card);
+  }
+
+  .entry-images {
+    display: grid;
+    gap: var(--s-4);
+    margin-top: var(--s-8);
+  }
+
+  @media (min-width: 640px) {
+    .entry-images:not([data-single]) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* En pares se recortan a la misma proporción para que calcen; una sola va entera. */
+    .entry-images:not([data-single]) img {
+      height: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    /* Si sobra una al final, ocupa todo el ancho. */
+    .entry-images:not([data-single]) img:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      aspect-ratio: 3 / 2;
+    }
+  }
+</style>

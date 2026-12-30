@@ -2,7 +2,7 @@
 import type { Locale } from '../../config/site';
 import { getUi } from '../../i18n/ui';
 import { localizedPath } from '../../i18n/routing';
-import { textWithSpecies } from '../../lib/markdown';
+import { markdownToHtml } from '../../lib/markdown';
 import SiteLogo from '../identity/SiteLogo.astro';
 
 interface Props {
@@ -32,7 +32,7 @@ const frameworks =
   </div>
   <div class="about__inner container">
     <p class="section-mark">{ui.aboutProject}</p>
-    <p class="about__statement" set:html={textWithSpecies(summary)} />
+    <div class="about__statement" set:html={markdownToHtml(summary)} />
     <ul class="about__lenses">
       {frameworks.map((fw) => (
         <li>{fw}</li>
@@ -141,6 +141,14 @@ const frameworks =
     line-height: 1.24;
     letter-spacing: -0.022em;
     color: var(--color-text);
+  }
+
+  .about__statement :global(p) {
+    margin: 0;
+  }
+
+  .about__statement :global(p + p) {
+    margin-top: 0.8em;
   }
 
   .about__lenses {

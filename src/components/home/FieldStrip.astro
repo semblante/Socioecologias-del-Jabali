@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { locale, items } = Astro.props;
-// Las primeras cinco de `galeria` (panel de PocketBase). Sin imágenes, no se muestra.
+// Las primeras cinco fotos del panel, según `orden` y luego fecha. Sin imágenes, no se muestra.
 const shown = items.filter((i) => i.data.imagen).slice(0, 5);
 const label = locale === 'es' ? 'Registro de campo' : 'Field record';
 const all = locale === 'es' ? 'Ver el archivo' : 'See the archive';
@@ -157,8 +157,15 @@ const all = locale === 'es' ? 'Ver el archivo' : 'See the archive';
     }
 
     .strip__grid:is([data-count='4'], [data-count='5']) .strip__item:first-child .strip__frame {
+      position: relative;
       aspect-ratio: auto;
       height: 100%;
+    }
+
+    /* La altura la ponen las otras fotos: una vertical en primer lugar no estira la franja. */
+    .strip__grid:is([data-count='4'], [data-count='5']) .strip__item:first-child img {
+      position: absolute;
+      inset: 0;
     }
 
     .strip__grid[data-count='4'] .strip__item:not(:first-child) {

@@ -52,6 +52,22 @@ function file(name, required = false) {
   return text(name, required);
 }
 
+// Imágenes que se suben desde el panel.
+function images(name, maxSelect, thumb, required = false) {
+  return {
+    name,
+    type: 'file',
+    required,
+    options: {
+      maxSelect,
+      maxSize: 15 * 1024 * 1024,
+      mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
+      thumbs: [thumb],
+      protected: false,
+    },
+  };
+}
+
 const shared = [
   text('slug', false),
   select('locale', ['es', 'en'], true),
@@ -64,18 +80,7 @@ const fotos = {
   name: 'fotos',
   publicRule: '@request.auth.id != "" || oculta = false',
   schema: [
-    {
-      name: 'foto',
-      type: 'file',
-      required: true,
-      options: {
-        maxSelect: 1,
-        maxSize: 15 * 1024 * 1024,
-        mimeTypes: ['image/jpeg', 'image/png', 'image/webp'],
-        thumbs: ['1600x0'],
-        protected: false,
-      },
-    },
+    images('foto', 1, '1600x0', true),
     text('titulo', true),
     text('pie', false),
     text('autoria', false),
@@ -83,6 +88,8 @@ const fotos = {
     text('titulo_en', false),
     text('pie_en', false),
     { name: 'oculta', type: 'bool', required: false, options: {} },
+    // 1, 2, 3… van primero; vacío, por fecha.
+    { name: 'orden', type: 'number', required: false, options: { min: 0, max: null, noDecimal: true } },
   ],
 };
 
@@ -96,8 +103,8 @@ const collections = [
       text('description', true),
       date('pubDate', true),
       json('tags', false),
-      file('cover', false),
       text('content', false),
+      images('imagenes', 12, '1600x0'),
     ],
   },
   {
@@ -111,6 +118,7 @@ const collections = [
       number('order', false),
       urlField('externalUrl', false),
       text('bio', false),
+      images('foto', 1, '480x0'),
     ],
   },
   {

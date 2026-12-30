@@ -1,5 +1,5 @@
 import type { Locale } from '../config/site';
-import { mapFoto } from './fotos';
+import { compareFotos, mapFoto, sharedImages } from './fotos';
 import { fileUrl, getPb } from './pb';
 import { langPaths, resolveCuaderno, seoPaths, type CuadernoRef } from './cuaderno-locale';
 
@@ -49,7 +49,7 @@ async function listAll(collection: string, filter?: string) {
   });
 }
 
-function mapCuaderno(pb: ReturnType<typeof getPb>, row: PbRow): ContentRecord {
+function mapCuaderno(pb: ReturnType<typeof getPb>, row: PbRow, rows: PbRow[]) {
   const slug = String(row.slug || row.id);
   return {
     id: row.id,
@@ -60,7 +60,7 @@ function mapCuaderno(pb: ReturnType<typeof getPb>, row: PbRow): ContentRecord {
       description: String(row.description ?? ''),
       pubDate: row.pubDate ? new Date(String(row.pubDate)) : new Date(0),
       tags: parseJsonArray(row.tags),
-      cover: fileUrl(pb, row, row.cover as string | undefined),
+      imagenes: sharedImages(row, rows, 'imagenes', pb.baseUrl, '1600x0'),
       locale: asLocale(row.locale),
       translationKey: String(row.translationKey ?? slug),
       status: String(row.status ?? 'published'),
@@ -72,7 +72,7 @@ export async function getBitacora(locale: Locale) {
   const pb = getPb();
   const rows = await listAll('cuaderno', `locale = "${locale}"`);
   return rows
-    .map((r) => mapCuaderno(pb, r))
+    .map((r) => mapCuaderno(pb, r, rows))
     .filter((e) => isVisible(e.data.status))
     .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
@@ -80,7 +80,7 @@ export async function getBitacora(locale: Locale) {
 export async function getBitacoraBySlug(slug: string, locale: Locale) {
   const pb = getPb();
   const rows = await listAll('cuaderno');
-  const all = rows.map((r) => mapCuaderno(pb, r));
+  const all = rows.map((r) => mapCuaderno(pb, r, rows));
   const refs: CuadernoRef[] = all.map((entry) => ({
     id: entry.id,
     slug: entry.slug,
@@ -102,8 +102,9 @@ export async function getBitacoraBySlug(slug: string, locale: Locale) {
 
 export async function getEquipo(locale: Locale) {
   const pb = getPb();
-  const rows = await listAll('equipo', `locale = "${locale}"`);
+  const rows = await listAll('equipo');
   return rows
+    .filter((row) => asLocale(row.locale) === locale)
     .map((row) => {
       const slug = String(row.slug || row.id);
       return {
@@ -121,6 +122,7 @@ export async function getEquipo(locale: Locale) {
           ) as 'investigator' | 'collaborator' | 'tesista',
           order: Number(row.order ?? 0),
           externalUrl: row.externalUrl ? String(row.externalUrl) : undefined,
+          foto: sharedImages(row, rows, 'foto', pb.baseUrl, '480x0')[0] as string | undefined,
           locale: asLocale(row.locale),
           translationKey: String(row.translationKey ?? slug),
           status: String(row.status ?? 'published'),
@@ -317,6 +319,8 @@ export async function getGaleria(locale: Locale) {
             pie: row.pie ? String(row.pie) : undefined,
             autoria: row.autoria ? String(row.autoria) : undefined,
             fecha: row.fecha ? new Date(String(row.fecha)) : undefined,
+            orden: undefined as number | undefined,
+            subida: String(row.created ?? ''),
             sitio: row.sitio ? String(row.sitio) : undefined,
             tags: parseJsonArray(row.tags),
             locale: asLocale(row.locale),
@@ -327,7 +331,7 @@ export async function getGaleria(locale: Locale) {
       })
       .filter((e) => isVisible(e.data.status))
       .concat(fotos)
-      .sort((a, b) => (b.data.fecha?.valueOf() ?? 0) - (a.data.fecha?.valueOf() ?? 0));
+      .sort(compareFotos);
   } catch {
     return [];
   }

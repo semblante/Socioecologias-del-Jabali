@@ -43,9 +43,9 @@ guardas: no hay que publicar ni esperar nada.
 | Frase en cursiva bajo el título | `paginas` | `home` | `tagline` |
 | Párrafo de presentación | `paginas` | `home` | `intro` |
 | Video o imagen de fondo | `paginas` | `home` | `heroMedia` |
-| Texto «Sobre el proyecto» | `paginas` | `home` | `content` |
+| Texto «Sobre el proyecto» | `paginas` | `home` | `content` ([español](https://pocketbase-production-6f98.up.railway.app/_/#/collections?collectionId=yj01lbx4dbffq1t&recordId=7fveqdtx1lqfdai), [inglés](https://pocketbase-production-6f98.up.railway.app/_/#/collections?collectionId=yj01lbx4dbffq1t&recordId=e7n3i8qrhun5o74)) |
 | Texto del bloque «Territorio de trabajo» | `paginas` | `territorio` | `description` |
-| Fotos de «Registro de campo» | `fotos` | una por foto | `foto`, `titulo`, `pie` ([cómo subirlas](#4-subir-fotos)) |
+| Fotos de «Registro de campo» | `fotos` | una por foto | `foto`, `titulo`, `orden` ([cómo subirlas](#4-subir-fotos)) |
 
 ### Resto del sitio
 
@@ -58,8 +58,8 @@ guardas: no hay que publicar ni esperar nada.
 | El proyecto | `paginas` | `proyecto` | `title`, `description`, `content` |
 | Contacto | `paginas` | `contacto` | `content` |
 | Archivo (fotos) | `fotos` | una por foto | `foto`, `titulo`, `pie` |
-| Entradas del Cuaderno | `cuaderno` | una por entrada | `title`, `description`, `pubDate`, `content` |
-| Perfiles del equipo | `equipo` | uno por persona | `name`, `role`, `affiliation`, `bio` |
+| Entradas del Cuaderno | `cuaderno` | una por entrada | `title`, `description`, `pubDate`, `content`, `imagenes` |
+| Perfiles del equipo | `equipo` | uno por persona | `name`, `role`, `affiliation`, `bio`, `foto` |
 
 Los sitios también tienen un campo `coordenadas` («lat, lng»). Por ahora el mapa no lo dibuja:
 los puntos vuelven cuando estén verificados.
@@ -75,27 +75,51 @@ los puntos vuelven cuando estén verificados.
 
 ## 4. Subir fotos
 
-1. Entra al panel y abre [la sección fotos](https://pocketbase-production-6f98.up.railway.app/_/#/collections?collectionId=fotos).
+Se arrastran al panel, igual en los tres lugares: JPG, PNG o WebP, hasta 15 MB cada una. Cada foto
+se sube una sola vez y aparece en español y en inglés.
+
+### En «Registro de campo» y Archivo
+
+1. Entra al panel y abre [la sección fotos](https://pocketbase-production-6f98.up.railway.app/_/#/collections?collectionId=e2yva5ei7tlcqyy).
 2. Presiona **New record**, arriba a la derecha.
 3. En `foto`, arrastra la imagen o búscala en tu computador o teléfono.
 4. Escribe el `titulo`.
 5. Presiona **Create**. La foto ya está en el sitio.
 
-Se escribe una sola vez: la misma foto aparece en español y en inglés.
-
 | Campo | Para qué sirve | ¿Obligatorio? |
 |---|---|---|
-| `foto` | La imagen: JPG, PNG o WebP, hasta 15 MB | Sí |
+| `foto` | La imagen | Sí |
 | `titulo` | Nombre de la foto | Sí |
 | `pie` | Texto que la acompaña | No |
 | `autoria` | Quién la tomó | No |
 | `fecha` | Cuándo se tomó. Vacía, cuenta el día en que la subiste | No |
+| `orden` | El lugar de la foto: 1, 2, 3… | No |
 | `titulo_en`, `pie_en` | Versión en inglés. Vacíos, se muestra el español | No |
 | `oculta` | Márcala para sacar la foto del sitio sin borrarla | No |
 
-- Todas las fotos aparecen en **Archivo**. La portada muestra las **5** de `fecha` más reciente.
-- Las fotos de relleno que hay hoy están en la colección `galeria`. Para quitar una, cambia su
-  `status` a `draft` (en español y en inglés).
+**Para elegir el orden,** abre una foto, escribe un número en `orden` y guarda. La 1 va primero (y es la
+grande de la portada), después la 2, la 3…
+
+- La portada muestra las **5 primeras**. Archivo las muestra todas, en el mismo orden.
+- Las fotos sin número van después, de la `fecha` más reciente a la más antigua.
+- Ordenar la lista dentro del panel, tocando el título de una columna, no cambia el sitio.
+
+### En una entrada del Cuaderno
+
+1. Abre [el Cuaderno](https://pocketbase-production-6f98.up.railway.app/_/#/collections?collectionId=o368uimfecu3do8) y toca la entrada.
+2. Arrastra una o varias fotos a `imagenes`, al final del formulario.
+3. Presiona **Save changes**.
+
+La primera foto abre la entrada; las demás van después del texto. Para cambiar el orden, arrástralas
+dentro del mismo campo.
+
+### En Equipo
+
+1. Abre [el equipo](https://pocketbase-production-6f98.up.railway.app/_/#/collections?collectionId=hhhu2ae47kf2j7m) y toca a la persona, en cualquiera de los dos idiomas.
+2. Arrastra su foto a `foto`, al final del formulario.
+3. Presiona **Save changes**.
+
+Se recorta sola en formato retrato. Quien no tiene foto se ve igual que antes.
 
 > **Antes de subir:** el archivo original queda accesible en internet. Si la foto guarda la
 > ubicación donde se tomó y es un lugar que no quieres revelar, quítasela antes.
