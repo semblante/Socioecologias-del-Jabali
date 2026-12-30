@@ -81,6 +81,8 @@ const fotos = {
   publicRule: '@request.auth.id != "" || oculta = false',
   schema: [
     images('foto', 1, '1600x0', true),
+    // 1, 2, 3… van primero; vacío, por fecha.
+    { name: 'orden', type: 'number', required: false, options: { min: 0, max: null, noDecimal: true } },
     text('titulo', true),
     text('pie', false),
     text('autoria', false),
@@ -88,8 +90,6 @@ const fotos = {
     text('titulo_en', false),
     text('pie_en', false),
     { name: 'oculta', type: 'bool', required: false, options: {} },
-    // 1, 2, 3… van primero; vacío, por fecha.
-    { name: 'orden', type: 'number', required: false, options: { min: 0, max: null, noDecimal: true } },
   ],
 };
 

@@ -91,15 +91,15 @@ se sube una sola vez y aparece en español y en inglés.
 | Campo | Para qué sirve | ¿Obligatorio? |
 |---|---|---|
 | `foto` | La imagen | Sí |
+| `orden` | El lugar de la foto: 1, 2, 3… | No |
 | `titulo` | Nombre de la foto | Sí |
 | `pie` | Texto que la acompaña | No |
 | `autoria` | Quién la tomó | No |
 | `fecha` | Cuándo se tomó. Vacía, cuenta el día en que la subiste | No |
-| `orden` | El lugar de la foto: 1, 2, 3… | No |
 | `titulo_en`, `pie_en` | Versión en inglés. Vacíos, se muestra el español | No |
 | `oculta` | Márcala para sacar la foto del sitio sin borrarla | No |
 
-**Para elegir el orden,** abre una foto, escribe un número en `orden` y guarda. La 1 va primero (y es la
+**Para elegir el orden,** abre una foto, escribe un número en `orden`, justo debajo de la foto, y guarda. La 1 va primero (y es la
 grande de la portada), después la 2, la 3…
 
 - La portada muestra las **5 primeras**. Archivo las muestra todas, en el mismo orden.
