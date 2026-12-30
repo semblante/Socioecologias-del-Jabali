@@ -710,6 +710,21 @@ body.nav-open {
   font-size: var(--t-sm);
 }
 
+.site-footer__list a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--d-medium) var(--ease-organic);
+}
+
+/* Nombres de varias líneas: subrayado de texto, no el hilo del menú. */
+.site-footer__list a:hover,
+.site-footer__list a:focus-visible {
+  color: var(--c-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--c-accent);
+  text-underline-offset: 0.2em;
+}
+
 .site-footer__list li + li {
   margin-top: var(--s-2);
 }

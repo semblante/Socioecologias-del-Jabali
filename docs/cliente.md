@@ -64,6 +64,8 @@ guardas: no hay que publicar ni esperar nada.
 Los sitios también tienen un campo `coordenadas` («lat, lng»). Por ahora el mapa no lo dibuja:
 los puntos vuelven cuando estén verificados.
 
+La lista de **Instituciones** (al pie y en Contacto) no está en el panel: pídele el cambio a Pablo.
+
 ### Formato de los campos `content`
 
 | Para escribir | Escribe así |

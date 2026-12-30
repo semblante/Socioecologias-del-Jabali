@@ -43,7 +43,7 @@ const navLinks = [
       <p class="meta" style="margin-bottom: var(--s-4);">{ui.footer.institutions}</p>
       <ul class="site-footer__list">
         {siteConfig.institutions.map((inst) => (
-          <li>{inst}</li>
+          <li><a href={inst.url} target="_blank" rel="noopener noreferrer">{inst.name}</a></li>
         ))}
       </ul>
     </div>

@@ -26,10 +26,19 @@ export const siteConfig = {
     contacto: true,
   },
   institutions: [
-    'Instituto de Sociología, Pontificia Universidad Católica de Chile',
-    'Centro UC de Desarrollo Local (CEDEL), Villarrica',
-    'Instituto para el Desarrollo Sustentable (IDS)',
-    'Asociación Indígena Winkulmapu',
+    {
+      name: 'Instituto para el Desarrollo Sustentable, Pontificia Universidad Católica de Chile',
+      url: 'https://desarrollosustentable.uc.cl/',
+    },
+    { name: 'Asociación Indígena Winkulmapu', url: 'https://www.instagram.com/winkulmapu/' },
+    {
+      name: 'Instituto de Sociología, Pontificia Universidad Católica de Chile',
+      url: 'https://sociologia.uc.cl/',
+    },
+    {
+      name: 'Centro UC de Desarrollo Local, Campus Villarrica, Pontificia Universidad Católica de Chile',
+      url: 'https://centrodesarrollolocal.uc.cl',
+    },
   ],
   contact: {
     email: 'manuel.tironi@uc.cl',

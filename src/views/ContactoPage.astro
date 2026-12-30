@@ -25,7 +25,7 @@ const page = await getPage('contacto', locale);
         <h2>{ui.contact.institutions}</h2>
         <ul>
           {siteConfig.institutions.map((inst) => (
-            <li>{inst}</li>
+            <li><a href={inst.url} target="_blank" rel="noopener noreferrer">{inst.name}</a></li>
           ))}
         </ul>
       </div>
