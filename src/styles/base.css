@@ -213,9 +213,8 @@ a:hover {
   font-stretch: 62%;
   font-size: clamp(2.2rem, 4.6vw, 3.6rem);
   font-weight: 800;
-  line-height: 0.9;
+  line-height: 0.98;
   letter-spacing: -0.005em;
-  text-transform: uppercase;
   margin: 0 0 var(--s-8);
 }
 
@@ -289,10 +288,9 @@ a:hover {
   font-stretch: 62%;
   font-weight: 800;
   font-size: clamp(2.75rem, 7.4vw, 6.5rem);
-  line-height: 0.88;
+  line-height: 0.94;
   letter-spacing: -0.008em;
   word-spacing: 0.06em;
-  text-transform: uppercase;
   text-wrap: balance;
   overflow-wrap: normal;
   hyphens: none;
@@ -303,7 +301,7 @@ a:hover {
 /* Títulos-frase (proyecto, entradas del cuaderno): misma voz, menor escala. */
 .page-header__title--long {
   font-size: clamp(2.1rem, 4.6vw, 4.1rem);
-  line-height: 0.92;
+  line-height: 0.98;
 }
 
 .page-header__title:last-child {

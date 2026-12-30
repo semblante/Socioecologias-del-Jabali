@@ -38,7 +38,7 @@ resuelto y «Territorio de trabajo» se veía chico y corrido. La referencia pas
 de carátula de fines de los 70 (Hipgnosis, *Dark Side of the Moon*): campo negro, escala enorme,
 retícula estricta y un solo gesto de color. No es psicodelia redondeada sesentera.
 
-- **Display:** Archivo Variable a `font-stretch: 62%`, versales (`--font-display`). El título del
+- **Display:** Archivo Variable a `font-stretch: 62%` (`--font-display`). El título del
   hero usa peso 600; títulos interiores y de sección mantienen peso 800. Newsreader sigue siendo
   la voz de lectura; Instrument Sans y Geist Mono no cambian.
 - **Marca espectral:** la paleta de marca (`--spectrum-x`) aparece en marcas cortas de sección
@@ -50,7 +50,7 @@ retícula estricta y un solo gesto de color. No es psicodelia redondeada sesente
 
 ### Interiores y movimiento (2026-09-24)
 
-- **Encabezados de página:** hilo espectral corto, título display en versales
+- **Encabezados de página:** hilo espectral corto, título display
   (`.page-header__title`, variante `--long` para títulos-frase), bajada serif en cursiva y regla de cierre.
 - **Movimiento:** una sola curva (`--ease-organic`). Tiempos: 180 ms color, 420 ms estado,
   560–900 ms gestos.
@@ -65,9 +65,12 @@ retícula estricta y un solo gesto de color. No es psicodelia redondeada sesente
 
 ### Sistema tipográfico cerrado (2026-09-24)
 
+**Mayúsculas (2026-12-30, Pablo):** todos los títulos van con mayúscula inicial, como la portada, sin
+`text-transform`. Siguen en versales la marca del header y del pie y las etiquetas en Geist Mono.
+
 | Rol | Fuente | Dónde |
 |---|---|---|
-| Título de página y de sección | Archivo 62 %, 800, versales | hero, `.page-header__title`, `.prose h2`, grupos de Equipo, «Casos secundarios», marca del header y del pie |
+| Título de página y de sección | Archivo 62 %, 800, mayúscula inicial | hero, `.page-header__title`, `.prose h2`, grupos de Equipo, «Casos secundarios», marca del header y del pie |
 | Título de ítem | Archivo 82 %, 650 | personas, entradas, sitios, publicaciones, objetivos, productos, `.prose h3` |
 | Lectura | Newsreader | prosa, bajadas en cursiva, citas, afiliaciones, «Sobre el proyecto» |
 | Meta | Geist Mono | fechas, etiquetas (sin pastilla), filtros, roles |

@@ -19,9 +19,8 @@
   font-stretch: 62%;
   font-size: clamp(2rem, 3.8vw, 2.9rem);
   font-weight: 800;
-  line-height: 0.92;
+  line-height: 0.98;
   letter-spacing: -0.005em;
-  text-transform: uppercase;
   text-wrap: balance;
   margin-top: 2.1em;
   margin-bottom: 0.5em;
@@ -164,7 +163,6 @@
   font-size: clamp(2.8rem, 9.4vw, 8.25rem);
   line-height: 0.86;
   letter-spacing: -0.01em;
-  text-transform: uppercase;
   text-wrap: balance;
   word-spacing: 0.06em;
   overflow-wrap: normal;
